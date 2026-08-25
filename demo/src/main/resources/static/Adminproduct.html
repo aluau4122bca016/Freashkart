@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Products</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            padding:30px;
+        }
+
+        .container{
+            width:90%;
+            margin:auto;
+        }
+
+        h1{
+            margin-bottom:20px;
+        }
+
+        form{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:15px;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            margin-bottom:30px;
+        }
+
+        input{
+            padding:10px;
+            font-size:16px;
+        }
+
+        button{
+            padding:12px;
+            background:#28a745;
+            color:white;
+            border:none;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th,td{
+            padding:12px;
+            border:1px solid #ddd;
+            text-align:center;
+        }
+
+        th{
+            background:#007bff;
+            color:white;
+        }
+
+        .edit{
+            background:orange;
+            color:white;
+            padding:6px 15px;
+            border:none;
+            cursor:pointer;
+        }
+
+        .delete{
+            background:red;
+            color:white;
+            padding:6px 15px;
+            border:none;
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Manage Products</h1>
+
+    <form id="productForm">
+
+        <input type="hidden" id="id">
+
+        <input type="text" id="name" placeholder="Product Name" required>
+
+        <input type="text" id="category" placeholder="Category" required>
+
+        <input type="number" id="price" placeholder="Price" required>
+
+        <input type="text" id="image" placeholder="Image Name" required>
+
+        <button type="submit">Save Product</button>
+
+    </form>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Image</th>
+            <th>Action</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="tableData">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+    const api="http://localhost:8081/api/products";
+
+    loadProducts();
+
+    async function loadProducts(){
+
+        const res=await fetch(api);
+
+        const products=await res.json();
+
+        let rows="";
+
+        products.forEach(p=>{
+
+            rows+=`
+
+<tr>
+
+<td>${p.id}</td>
+
+<td>${p.name}</td>
+
+<td>${p.category}</td>
+
+<td>${p.price}</td>
+
+<td>${p.image}</td>
+
+<td>
+
+<button className="edit"
+                    onClick="window.location.href='editproduct.html?id=${p.id}'">
+                Edit
+            </button>
+
+<button class="delete" onclick="deleteProduct(${p.id})">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+        });
+
+        document.getElementById("tableData").innerHTML=rows;
+
+    }
+
+    document.getElementById("productForm").onsubmit=async function(e){
+
+        e.preventDefault();
+
+        const product={
+
+            id:document.getElementById("id").value,
+
+            name:document.getElementById("name").value,
+
+            category:document.getElementById("category").value,
+
+            price:document.getElementById("price").value,
+
+            image:document.getElementById("image").value
+
+        };
+
+        if(product.id==""){
+
+            await fetch(api,{
+
+                method:"POST",
+
+                headers:{
+
+                    "Content-Type":"application/json"
+
+                },
+
+                body:JSON.stringify(product)
+
+            });
+
+        }else{
+
+            await fetch(api+"/"+product.id,{
+
+                method:"PUT",
+
+                headers:{
+
+                    "Content-Type":"application/json"
+
+                },
+
+                body:JSON.stringify(product)
+
+            });
+
+        }
+
+        this.reset();
+
+        document.getElementById("id").value="";
+
+        loadProducts();
+
+    };
+
+    async function editProduct(id){
+
+        const res=await fetch(api+"/"+id);
+
+        const p=await res.json();
+
+        document.getElementById("id").value=p.id;
+
+        document.getElementById("name").value=p.name;
+
+        document.getElementById("category").value=p.category;
+
+        document.getElementById("price").value=p.price;
+
+        document.getElementById("image").value=p.image;
+
+    }
+
+    async function deleteProduct(id){
+
+        if(confirm("Delete Product?")) {
+
+            await fetch(api + "/" + id, {
+
+                method: "DELETE"
+
+            });
+
+            loadProducts();
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

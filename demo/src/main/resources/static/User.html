@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Users</title>
+
+    <style>
+
+        body{
+            margin:0;
+            font-family:Arial,sans-serif;
+            background:#f4f4f4;
+        }
+
+        .sidebar{
+            width:220px;
+            height:100vh;
+            background:#2c3e50;
+            position:fixed;
+            left:0;
+            top:0;
+            padding-top:20px;
+        }
+
+        .sidebar h2{
+            color:white;
+            text-align:center;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            text-decoration:none;
+            padding:15px;
+        }
+
+        .sidebar a:hover{
+            background:#27ae60;
+        }
+
+        .main{
+            margin-left:220px;
+            padding:20px;
+        }
+
+        h1{
+            color:#2c3e50;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            margin-top:20px;
+        }
+
+        th{
+            background:#27ae60;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:10px;
+            border:1px solid #ddd;
+            text-align:center;
+        }
+
+        button{
+            padding:8px 15px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .delete{
+            background:red;
+            color:white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>FreshKart</h2>
+
+    <a href="AdminDashboard.html">🏠 Dashboard</a>
+    <a href="User.html">👤 Users</a>
+    <a href="Product.html">🛍 Products</a>
+    <a href="OrderDetails.html">📦 Orders</a>
+    <a href="cart.html">🛒 Cart</a>
+    <a href="wishlist.html">❤️ Wishlist</a>
+    <a href="Login.html">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+    <h1>Manage Users</h1>
+
+    <table>
+
+        <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Address</th>
+            <th>Action</th>
+        </tr>
+
+        </thead>
+
+        <tbody id="userTable">
+
+        <tr>
+            <td>1</td>
+            <td>Jaslin</td>
+            <td>jaslin@gmail.com</td>
+            <td>9876543210</td>
+            <td>Chennai</td>
+            <td>
+                <button class="delete">Delete</button>
+            </td>
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>

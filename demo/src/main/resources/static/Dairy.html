@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dairy</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f5f5f5;
+            margin:20px;
+        }
+
+        .products{
+            display:flex;
+            flex-wrap:wrap;
+            gap:15px;
+        }
+
+        .card{
+            width:200px;
+            background:white;
+            padding:15px;
+            border-radius:10px;
+            box-shadow:0 2px 5px gray;
+            text-align:center;
+        }
+
+        .card img{
+            width:150px;
+            height:150px;
+            object-fit:cover;
+        }
+
+        .card button{
+            padding:8px;
+            margin:5px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .cart{
+            background:green;
+            color:white;
+        }
+
+        .wish{
+            background:white;
+            color:black;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>🥛 Dairy Products</h1>
+
+<div class="products">
+
+    <div class="card">
+        <img src="image/Milk.jpg">
+        <h3>Milk</h3>
+        <p>₹30</p>
+        <button class="wish" onclick="addWishlist('Milk',30)">❤️</button>
+        <button class="cart" onclick="addToCart('Milk',30)">🛒 Add Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="image/Curd.jpg">
+        <h3>Curd</h3>
+        <p>₹45</p>
+        <button class="wish" onclick="addWishlist('Curd',45)">❤️</button>
+        <button class="cart" onclick="addToCart('Curd',45)">🛒 Add Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="image/Butter.jpg">
+        <h3>Butter</h3>
+        <p>₹55</p>
+        <button class="wish" onclick="addWishlist('Butter',55)">❤️</button>
+        <button class="cart" onclick="addToCart('Butter',55)">🛒 Add Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="image/Cheese.jpg">
+        <h3>Cheese</h3>
+        <p>₹80</p>
+        <button class="wish" onclick="addWishlist('Cheese',80)">❤️</button>
+        <button class="cart" onclick="addToCart('Cheese',80)">🛒 Add Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="image/paneer.jpg" height="270" width="480"/>
+        <h3>Paneer</h3>
+        <p>₹90</p>
+        <button class="wish" onclick="addWishlist('Paneer',90)">❤️</button>
+        <button class="cart" onclick="addToCart('Paneer',90)">🛒 Add Cart</button>
+    </div>
+
+</div>
+
+<script>
+
+    function addToCart(name,price){
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        cart.push({
+            name:name,
+            price:price
+        });
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        alert(name + " added to Cart");
+
+    }
+
+    function addWishlist(name,price){
+
+        let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+        wishlist.push({
+            name:name,
+            price:price
+        });
+
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+        alert(name + " added to Wishlist");
+
+    }
+
+</script>
+
+</body>
+</html>

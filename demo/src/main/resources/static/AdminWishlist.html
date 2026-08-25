@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreshKart Admin - Wishlist</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            display:flex;
+            background:#f4f6f9;
+        }
+
+        .sidebar{
+            width:240px;
+            height:100vh;
+            background:#2c3e50;
+            position:fixed;
+            color:white;
+        }
+
+        .sidebar h2{
+            text-align:center;
+            padding:20px;
+            background:#1a252f;
+        }
+
+        .sidebar a{
+            display:block;
+            padding:18px;
+            text-decoration:none;
+            color:white;
+            transition:.3s;
+        }
+
+        .sidebar a:hover{
+            background:#34495e;
+        }
+
+        .main{
+            margin-left:240px;
+            width:100%;
+        }
+
+        .header{
+            height:70px;
+            background:white;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:0 30px;
+            box-shadow:0 2px 10px rgba(0,0,0,.2);
+        }
+
+        .content{
+            padding:30px;
+        }
+
+        .search{
+            margin-bottom:20px;
+        }
+
+        .search input{
+            width:350px;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            font-size:15px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0 2px 10px rgba(0,0,0,.2);
+        }
+
+        table th{
+            background:#e91e63;
+            color:white;
+            padding:12px;
+        }
+
+        table td{
+            padding:12px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        img{
+            width:60px;
+            height:60px;
+            border-radius:8px;
+        }
+
+        .delete{
+            background:red;
+            color:white;
+            border:none;
+            padding:8px 15px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>FreshKart</h2>
+
+    <a href="AdminDashboard.html">🏠 Dashboard</a>
+    <a href="AdminProduct.html">📦 Products</a>
+    <a href="AdminUser.html">👤 Users</a>
+    <a href="AdminOrder.html">🛒 Orders</a>
+    <a href="AdminCart.html">🛍 Cart</a>
+    <a href="AdminWishlist.html">❤️ Wishlist</a>
+    <a href="Login.html">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+    <div class="header">
+
+        <h2>Wishlist Management</h2>
+
+        <span>Admin Panel</span>
+
+    </div>
+
+    <div class="content">
+
+        <div class="search">
+
+            <input
+                    type="text"
+                    id="search"
+                    placeholder="Search Wishlist...">
+
+        </div>
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>User</th>
+
+                <th>Product</th>
+
+                <th>Price</th>
+
+                <th>Image</th>
+
+                <th>Action</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody id="wishlistTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+    const API = "http://localhost:8081/wishlist";
+
+    let wishlist = [];
+
+    loadWishlist();
+
+    // Load Wishlist
+    async function loadWishlist() {
+
+        try {
+
+            const response = await fetch(API);
+
+            wishlist = await response.json();
+
+            displayWishlist(wishlist);
+
+        } catch (error) {
+
+            console.log(error);
+
+        }
+
+    }
+
+    // Display Wishlist
+    function displayWishlist(list) {
+
+        let rows = "";
+
+        list.forEach(item => {
+
+            rows += `
+
+        <tr>
+
+            <td>${item.id}</td>
+
+            <td>${item.userName}</td>
+
+            <td>${item.productName}</td>
+
+            <td>₹${item.price}</td>
+
+            <td>
+
+                <img src="${item.image}" width="60" height="60">
+
+            </td>
+
+            <td>
+
+                <button
+                class="delete"
+                onclick="deleteWishlist(${item.id})">
+
+                Delete
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+
+        });
+
+        document.getElementById("wishlistTable").innerHTML = rows;
+
+    }
+
+    // Search Wishlist
+    document.getElementById("search").addEventListener("keyup", function () {
+
+        const value = this.value.toLowerCase();
+
+        const filtered = wishlist.filter(item =>
+
+            item.userName.toLowerCase().includes(value) ||
+
+            item.productName.toLowerCase().includes(value)
+
+        );
+
+        displayWishlist(filtered);
+
+    });
+
+    // Delete Wishlist Item
+    async function deleteWishlist(id) {
+
+        if (confirm("Delete this wishlist item?")) {
+
+            try {
+
+                await fetch(API + "/" + id, {
+
+                    method: "DELETE"
+
+                });
+
+                alert("Wishlist Item Deleted Successfully");
+
+                loadWishlist();
+
+            } catch (error) {
+
+                console.log(error);
+
+            }
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

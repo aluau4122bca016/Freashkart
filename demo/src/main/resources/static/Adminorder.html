@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+    <title>FreshKart Admin - Orders</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            display:flex;
+            background:#f5f6fa;
+        }
+
+        /* Sidebar */
+
+        .sidebar{
+
+            width:240px;
+
+            height:100vh;
+
+            background:#2c3e50;
+
+            position:fixed;
+
+            color:white;
+
+        }
+
+        .sidebar h2{
+
+            padding:20px;
+
+            text-align:center;
+
+            background:#1a252f;
+
+        }
+
+        .sidebar a{
+
+            display:block;
+
+            padding:18px;
+
+            color:white;
+
+            text-decoration:none;
+
+            transition:.3s;
+
+        }
+
+        .sidebar a:hover{
+
+            background:#34495e;
+
+        }
+
+        /* Main */
+
+        .main{
+
+            margin-left:240px;
+
+            width:100%;
+
+        }
+
+        /* Header */
+
+        .header{
+
+            height:70px;
+
+            background:white;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            padding:0 30px;
+
+            box-shadow:0 2px 10px rgba(0,0,0,.15);
+
+        }
+
+        .header h2{
+
+            color:#2c3e50;
+
+        }
+
+        .header span{
+
+            font-weight:bold;
+
+            color:#27ae60;
+
+        }
+
+        /* Content */
+
+        .content{
+
+            padding:30px;
+
+        }
+
+        /* Search */
+
+        .search-box{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            margin-bottom:20px;
+
+        }
+
+        .search-box input{
+
+            width:350px;
+
+            padding:12px;
+
+            font-size:16px;
+
+            border:1px solid #ccc;
+
+            border-radius:5px;
+
+        }
+
+        /* Table */
+
+        .table-box{
+
+            background:white;
+
+            border-radius:10px;
+
+            padding:20px;
+
+            box-shadow:0 2px 10px rgba(0,0,0,.15);
+
+            overflow:auto;
+
+        }
+
+        table{
+
+            width:100%;
+
+            border-collapse:collapse;
+
+        }
+
+        table th{
+
+            background:#3498db;
+
+            color:white;
+
+            padding:12px;
+
+        }
+
+        table td{
+
+            padding:12px;
+
+            border-bottom:1px solid #ddd;
+
+            text-align:center;
+
+        }
+
+        .status{
+
+            padding:8px;
+
+            border-radius:5px;
+
+        }
+
+        .edit{
+
+            background:#f39c12;
+
+            border:none;
+
+            padding:8px 15px;
+
+            color:white;
+
+            cursor:pointer;
+
+            border-radius:5px;
+
+        }
+
+        .delete{
+
+            background:#e74c3c;
+
+            border:none;
+
+            padding:8px 15px;
+
+            color:white;
+
+            cursor:pointer;
+
+            border-radius:5px;
+
+            margin-left:5px;
+
+        }
+
+        @media(max-width:768px){
+
+            .sidebar{
+
+                width:200px;
+
+            }
+
+            .main{
+
+                margin-left:200px;
+
+            }
+
+            .search-box{
+
+                flex-direction:column;
+
+                gap:15px;
+
+            }
+
+            .search-box input{
+
+                width:100%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <h2>FreshKart</h2>
+
+    <a href="AdminDashboard.html">🏠 Dashboard</a>
+
+    <a href="AdminProduct.html">📦 Products</a>
+
+    <a href="AdminUser.html">👤 Users</a>
+
+    <a href="AdminOrder.html">🛒 Orders</a>
+
+    <a href="AdminCart.html">🛍 Cart</a>
+
+    <a href="AdminWishlist.html">❤️ Wishlist</a>
+
+    <a href="Login.html">🚪 Logout</a>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+    <div class="header">
+
+        <h2>Manage Orders</h2>
+
+        <span>Welcome Admin</span>
+
+    </div>
+
+    <div class="content">
+
+        <div class="search-box">
+
+            <input
+                    type="text"
+                    id="search"
+                    placeholder="Search Customer or Product...">
+
+        </div>
+
+        <div class="table-box">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Customer</th>
+
+                    <th>Product</th>
+
+                    <th>Qty</th>
+
+                    <th>Price</th>
+
+                    <th>Total</th>
+
+                    <th>Address</th>
+
+                    <th>Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="orderTable">
+
+                <!-- Orders will load here -->
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    const API="http://localhost:8081/orders";
+
+    let orders=[];
+
+    loadOrders();
+
+    async function loadOrders(){
+
+        try{
+
+            const response=await fetch(API);
+
+            orders=await response.json();
+
+            displayOrders(orders);
+
+        }
+
+        catch(error){
+
+            console.log(error);
+
+        }
+
+    }
+
+    function displayOrders(list){
+
+        let rows="";
+
+        list.forEach(order=>{
+
+            rows+=`
+
+        <tr>
+
+        <td>${order.id}</td>
+
+        <td>${order.customerName}</td>
+
+        <td>${order.productName}</td>
+
+        <td>${order.quantity}</td>
+
+        <td>₹${order.price}</td>
+
+        <td>₹${order.total}</td>
+
+        <td>${order.address}</td>
+
+        <td>
+
+        <select
+        class="status"
+        onchange="updateStatus(${order.id},this.value)">
+
+        <option value="Pending"
+        ${order.status=="Pending"?"selected":""}>
+        Pending
+        </option>
+
+        <option value="Packed"
+        ${order.status=="Packed"?"selected":""}>
+        Packed
+        </option>
+
+        <option value="Shipped"
+        ${order.status=="Shipped"?"selected":""}>
+        Shipped
+        </option>
+
+        <option value="Delivered"
+        ${order.status=="Delivered"?"selected":""}>
+        Delivered
+        </option>
+
+        <option value="Cancelled"
+        ${order.status=="Cancelled"?"selected":""}>
+        Cancelled
+        </option>
+
+        </select>
+
+        </td>
+
+        <td>
+
+        <button
+        class="delete"
+        onclick="deleteOrder(${order.id})">
+
+        Delete
+
+        </button>
+
+        </td>
+
+        </tr>
+
+        `;
+
+        });
+
+        document.getElementById("orderTable").innerHTML=rows;
+
+    }
+
+    /* Search */
+
+    document.getElementById("search")
+        .addEventListener("keyup",function(){
+
+            const text=this.value.toLowerCase();
+
+            const filtered=orders.filter(order=>
+
+                order.customerName.toLowerCase().includes(text)
+
+                ||
+
+                order.productName.toLowerCase().includes(text)
+
+            );
+
+            displayOrders(filtered);
+
+        });
+
+    /* Update Status */
+
+    async function updateStatus(id,status){
+
+        try{
+
+            const response=await fetch(API+"/"+id);
+
+            const order=await response.json();
+
+            order.status=status;
+
+            await fetch(API+"/"+id,{
+
+                method:"PUT",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body:JSON.stringify(order)
+
+            });
+
+            alert("Status Updated");
+
+            loadOrders();
+
+        }
+
+        catch(error){
+
+            console.log(error);
+
+        }
+
+    }
+
+    /* Delete */
+
+    async function deleteOrder(id){
+
+        if(confirm("Delete this order?")){
+
+            await fetch(API+"/"+id,{
+
+                method:"DELETE"
+
+            });
+
+            loadOrders();
+
+        }
+
+    }
+
+</script>
+</body>
+
+</html>

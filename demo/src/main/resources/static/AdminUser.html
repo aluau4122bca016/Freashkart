@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreshKart Admin - Users</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            display:flex;
+        }
+
+        /* Sidebar */
+
+        .sidebar{
+
+            width:240px;
+            height:100vh;
+            background:#2c3e50;
+            position:fixed;
+            color:white;
+
+        }
+
+        .sidebar h2{
+
+            text-align:center;
+            padding:20px;
+            background:#1a252f;
+
+        }
+
+        .sidebar a{
+
+            display:block;
+            padding:18px;
+            color:white;
+            text-decoration:none;
+            transition:.3s;
+
+        }
+
+        .sidebar a:hover{
+
+            background:#34495e;
+
+        }
+
+        /* Main */
+
+        .main{
+
+            margin-left:240px;
+            width:100%;
+
+        }
+
+        /* Header */
+
+        .header{
+
+            height:70px;
+            background:white;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:0 30px;
+            box-shadow:0 2px 10px rgba(0,0,0,.2);
+
+        }
+
+        .header h2{
+
+            color:#2c3e50;
+
+        }
+
+        .header span{
+
+            font-weight:bold;
+            color:green;
+
+        }
+
+        /* Content */
+
+        .content{
+
+            padding:30px;
+
+        }
+
+        .search{
+
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:20px;
+
+        }
+
+        .search input{
+
+            width:350px;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            font-size:15px;
+
+        }
+
+        table{
+
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0 2px 10px rgba(0,0,0,.2);
+
+        }
+
+        table th{
+
+            background:#3498db;
+            color:white;
+            padding:12px;
+
+        }
+
+        table td{
+
+            padding:12px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+
+        }
+
+        .edit{
+
+            background:#f39c12;
+            color:white;
+            border:none;
+            padding:8px 15px;
+            cursor:pointer;
+            border-radius:5px;
+
+        }
+
+        .delete{
+
+            background:red;
+            color:white;
+            border:none;
+            padding:8px 15px;
+            cursor:pointer;
+            border-radius:5px;
+            margin-left:5px;
+
+        }
+
+        .form-box{
+
+            background:white;
+            padding:20px;
+            margin-bottom:25px;
+            box-shadow:0 2px 10px rgba(0,0,0,.2);
+            border-radius:10px;
+
+        }
+
+        .form-box h3{
+
+            margin-bottom:20px;
+
+        }
+
+        .row{
+
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:15px;
+
+        }
+
+        .row input{
+
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:5px;
+
+        }
+
+        .save{
+
+            margin-top:20px;
+            background:green;
+            color:white;
+            padding:12px 25px;
+            border:none;
+            cursor:pointer;
+            border-radius:5px;
+
+        }
+
+        @media(max-width:768px){
+
+            .sidebar{
+
+                width:200px;
+
+            }
+
+            .main{
+
+                margin-left:200px;
+
+            }
+
+            .row{
+
+                grid-template-columns:1fr;
+
+            }
+
+            .search input{
+
+                width:100%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <h2>FreshKart</h2>
+
+    <a href="AdminDashboard.html">🏠 Dashboard</a>
+
+    <a href="AdminProduct.html">📦 Products</a>
+
+    <a href="AdminUser.html">👤 Users</a>
+
+    <a href="AdminOrder.html">🛒 Orders</a>
+
+    <a href="AdminCart.html">🛍 Cart</a>
+
+    <a href="AdminWishlist.html">❤️ Wishlist</a>
+
+    <a href="Login.html">🚪 Logout</a>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+    <div class="header">
+
+        <h2>User Management</h2>
+
+        <span>Welcome Admin</span>
+
+    </div>
+
+    <div class="content">
+
+        <div class="form-box">
+
+            <h3>Add / Update User</h3>
+
+            <form id="userForm">
+
+                <input type="hidden" id="id">
+
+                <div class="row">
+
+                    <input
+                            type="text"
+                            id="name"
+                            placeholder="Full Name"
+                            required>
+
+                    <input
+                            type="email"
+                            id="email"
+                            placeholder="Email"
+                            required>
+
+                    <input
+                            type="password"
+                            id="password"
+                            placeholder="Password"
+                            required>
+
+                    <input
+                            type="text"
+                            id="mobile"
+                            placeholder="Mobile Number"
+                            required>
+
+                </div>
+
+                <button
+                        class="save"
+                        type="submit">
+
+                    Save User
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="search">
+
+            <input
+                    type="text"
+                    id="search"
+                    placeholder="Search User...">
+
+        </div>
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Name</th>
+
+                <th>Email</th>
+
+                <th>Mobile</th>
+
+                <th>Action</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody id="userTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+    const API="http://localhost:8081/users";
+
+    let users=[];
+
+    loadUsers();
+
+    // Load Users
+    async function loadUsers(){
+
+        try{
+
+            const response=await fetch(API);
+
+            users=await response.json();
+
+            displayUsers(users);
+
+        }
+        catch(error){
+
+            console.log(error);
+
+        }
+
+    }
+
+    // Display Users
+    function displayUsers(list){
+
+        let rows="";
+
+        list.forEach(user=>{
+
+            rows+=`
+
+        <tr>
+
+            <td>${user.id}</td>
+
+            <td>${user.name}</td>
+
+            <td>${user.email}</td>
+
+            <td>${user.mobile}</td>
+
+            <td>
+
+                <button
+                class="edit"
+                onclick="editUser(${user.id})">
+
+                Edit
+
+                </button>
+
+                <button
+                class="delete"
+                onclick="deleteUser(${user.id})">
+
+                Delete
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+
+        });
+
+        document.getElementById("userTable").innerHTML=rows;
+
+    }
+
+    // Search
+    document.getElementById("search").addEventListener("keyup",function(){
+
+        const text=this.value.toLowerCase();
+
+        const filtered=users.filter(user=>
+
+            user.name.toLowerCase().includes(text) ||
+
+            user.email.toLowerCase().includes(text) ||
+
+            user.mobile.toLowerCase().includes(text)
+
+        );
+
+        displayUsers(filtered);
+
+    });
+
+    // Save User
+    document.getElementById("userForm").addEventListener("submit",saveUser);
+
+    async function saveUser(e){
+
+        e.preventDefault();
+
+        const id=document.getElementById("id").value;
+
+        const user={
+
+            name:document.getElementById("name").value,
+
+            email:document.getElementById("email").value,
+
+            password:document.getElementById("password").value,
+
+            mobile:document.getElementById("mobile").value
+
+        };
+
+        try{
+
+            if(id==""){
+
+                await fetch(API+"/register",{
+
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":"application/json"
+                    },
+
+                    body:JSON.stringify(user)
+
+                });
+
+                alert("User Added Successfully");
+
+            }
+            else{
+
+                await fetch(API+"http://localhost:8081/users"+id,{
+
+                    method:"PUT",
+
+                    headers:{
+                        "Content-Type":"application/json"
+                    },
+
+                    body:JSON.stringify(user)
+
+                });
+
+                alert("User Updated Successfully");
+
+            }
+
+            document.getElementById("userForm").reset();
+
+            document.getElementById("id").value="";
+
+            loadUsers();
+
+        }
+        catch(error){
+
+            console.log(error);
+
+        }
+
+    }
+
+    // Edit User
+    async function editUser(id){
+
+        try{
+
+            const response=await fetch(API+"/"+id);
+
+            const user=await response.json();
+
+            document.getElementById("id").value=user.id;
+
+            document.getElementById("name").value=user.name;
+
+            document.getElementById("email").value=user.email;
+
+            document.getElementById("password").value=user.password;
+
+            document.getElementById("mobile").value=user.mobile;
+
+            window.scrollTo({
+
+                top:0,
+
+                behavior:"smooth"
+
+            });
+
+        }
+        catch(error){
+
+            console.log(error);
+
+        }
+
+    }
+
+    // Delete User
+    async function deleteUser(id){
+
+        if(confirm("Delete this user?")){
+
+            try{
+
+                await fetch(API+"/"+id,{
+
+                    method:"DELETE"
+
+                });
+
+                alert("User Deleted Successfully");
+
+                loadUsers();
+
+            }
+            catch(error){
+
+                console.log(error);
+
+            }
+
+        }
+
+    }
+
+</script>
+</body>
+
+</html>
